@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,urlcolor=link,linkcolor=link,citecolor=link]{hyperref}
+\definecolor{link}{HTML}{164F78}
+\hypersetup{pdftitle={A sharp bound on smoothing after one edge addition},pdfauthor={Anthony W. Jung}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Falsifiers}\quad/\quad 001}
+\fancyhead[R]{\small Spectral graph theory}
+\fancyfoot[L]{\footnotesize\href{https://github.com/anthony0727/falsifiers/tree/main/preprints/A-sharp-bound-on-smoothing-after-one-edge-addition-December-22-2026}{Manuscript, checks and revisions}}
+\fancyfoot[R]{\footnotesize 22 December 2026\qquad\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A sharp bound on smoothing after one edge addition\par}
+\vspace{5pt}
+Anthony W. Jung\quad\textperiodcentered\quad December 22, 2026\\
+{\small AI-assisted research note\quad\textperiodcentered\quad Version 1}
+\end{center}
+
+\textbf{Abstract.}
+A square becomes a diamond when one diagonal is added. For the linear
+relational layer and smoothing rate defined by Karhadkar, Banerjee and
+Montúfar, Theorem 3 of FoSR predicts that every rate in $[0,1]$ is
+attainable on this rewiring. The maximum is $3/4$, even for arbitrary
+feature width and independently chosen weight matrices. We give a sharp
+replacement for any single addition. The key is that a finite rate forces
+the two relation matrices to agree.
+
+\heading{1. Statement and scope}
+Let $G$ be the connected output graph, simple and undirected. Split its
+edges into old and newly added edges, with adjacency matrices $A_1,A_2$.
+Write $D$ for the degree matrix of the \emph{whole} graph,
+$S_j=D^{-1/2}A_jD^{-1/2}$, and $L=I-S_1-S_2$. Set
+$a=\lambda_2(L)>0$ and $b=\lambda_{\max}(L)$. For any $m\ge1$, let
+$X\in\R^{n\times m}$ and take arbitrary real $m\times m$ weight matrices.
+In the notation of \href{https://arxiv.org/pdf/2210.11790#page=5}{FoSR, Eq.~1 and Definition 2},
+\[
+ \Phi(X)=X\Theta+S_1X\Theta_1+S_2X\Theta_2,\qquad
+ E(X)=\operatorname{tr}(X^\top L X).
+\]
+The rate of a nonzero map is
+\[
+ R(\Phi)=1-\frac{N}{M},\qquad
+ N^2=\sup_{E(X)>0}\frac{E(\Phi(X))}{E(X)},\qquad
+ M^2=\sup_{X\ne0}\frac{\norm{\Phi(X)}_F^2}{\norm{X}_F^2}.
+\]
+Crucially, the first supremum does not impose centering or a bound on
+the Frobenius norm of the input.
+
+\textbf{Proposition.} Every split permits all rates in $[0,2a/(a+b)]$.
+If the fraction of new edges incident at a vertex varies over vertices,
+this is exactly the set of finite rates. This condition holds whenever
+one edge is added to a connected graph of order at least three.
+
+\heading{2. The obstruction in the proposed construction}
+For $\Phi(X)=(I-\alpha L)X$ with $0\le\alpha\le1$, the ordinary norm
+$M$ is one. In the eigenbasis of $L$ the energy ratio has supremum
+\[
+ N^2=\max_{i\ge2}(1-\alpha\lambda_i)^2
+     =\max\{(1-\alpha a)^2,(1-\alpha b)^2\}.
+\]
+The \href{https://arxiv.org/pdf/2210.11790#page=6}{inequality (a) preceding FoSR Eq.~2}
+keeps only the first endpoint. The second can be larger after the
+multiplier becomes negative. But this observation alone only rules out
+the proposed weights. The existence statement requires an upper bound
+over all weights.
+
+\newpage
+\heading{3. Proof for arbitrary matrices}
+\textbf{Kernel preservation.}
+Set $z_v=\sqrt{d_v}$. Connectedness implies $E(X)=0$ exactly when $X=zc$
+for some feature row $c$. If $E(\Phi(zc))>0$, take $X=Y+t zc$ for any
+$Y$ of energy one. The input energy stays one while the output energy
+grows without bound. Since $M$ is finite, a finite rate requires that
+$\Phi$ preserve the kernel.
+
+Write $r_v$ for the fraction of incident edges that are new. The $v$-th
+row of $\Phi(zc)$, divided by $z_v$, is
+\[
+ c\,[\Theta+\Theta_1+r_v(\Theta_2-\Theta_1)].
+\]
+This must be independent of $v$ for every $c$. If any two fractions
+differ, then $\Theta_1=\Theta_2=W$. A single new edge gives positive
+fractions at its endpoints and zero elsewhere.
+
+\textbf{Endpoint bound.}
+In an orthonormal eigenbasis of $L$, the feature row at eigenvalue $t$
+transforms by $F(t)=\Theta+(1-t)W$. With the spectral norm on matrices,
+\[
+ N=\max_{i\ge2}\norm{F(\lambda_i)},\qquad
+ M=\max\{\norm{F(0)},N\}.
+\]
+Indeed the energy weights each nonconstant row by its eigenvalue on both
+sides of the quotient. A single maximizing row gives equality.
+When $a<b$, affine interpolation gives
+\[
+ F(0)=\frac{bF(a)-aF(b)}{b-a}
+ \quad\Longrightarrow\quad
+ M\le\frac{a+b}{b-a}\,N.
+\]
+Thus $R\le 2a/(a+b)$. For $a=b$ the bound is simply $R\le1$.
+
+\textbf{Attainment.}
+For every split choose $\Theta=(1-\alpha)I$ and
+$\Theta_1=\Theta_2=\alpha I$. For $0\le\alpha\le2/(a+b)$ we have
+$M=1$, $N=1-\alpha a$ and $R=\alpha a$. This proves the claim.
+The scalar balancing step is classical; compare
+\href{https://web.stanford.edu/~boyd/papers/pdf/fastavg.pdf#page=6}{Xiao and Boyd, Eq.~23}.
+The kernel argument makes it sharp even with separate relation matrices.
+
+\heading{4. Two witnesses}
+On a square with one diagonal, the new fractions are $1/3,0,1/3,0$.
+The differences within the two degree classes give normalized adjacency
+eigenvalues $0,-1/3$. On vectors constant within classes the random-walk
+matrix has rows $(1/3,2/3)$ and $(1,0)$, giving $1,-2/3$.
+Hence the Laplacian spectrum is $0,1,4/3,5/3$. Rate $4/5$ lies in the
+claimed interval but exceeds the sharp ceiling $3/4$.
+
+The six-vertex example in \href{https://github.com/anthony0727/falsifiers/blob/main/CONTENTS.md#family-002}{note 002}
+has $a=2/3$, $b=19/12$, and ceiling $16/27<5/8<a$. Thus the problem
+persists for $a<1$. These results concern the stated linear model, not
+nonlinear layers, centered-input variants, or trained accuracy.
+\end{document}

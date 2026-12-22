@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\definecolor{link}{HTML}{164F78}
+\usepackage[unicode,colorlinks,urlcolor=link,linkcolor=link]{hyperref}
+\hypersetup{pdftitle={Falsifiers: catalogue of results},pdfauthor={Anthony W. Jung}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\entry}[4]{\par\vspace{9pt}\hrule\vspace{9pt}
+{\small\textsc{#1}\hfill #2\par}
+{\large\bfseries\href{https://github.com/anthony0727/falsifiers/blob/main/preprints/#3/paper.pdf}{#4}\par}}
+\begin{document}
+{\small Anthony W. Jung\hfill December 22, 2026\par}
+\vspace{16pt}
+{\fontsize{30}{35}\selectfont\bfseries Falsifiers\par}
+{\large Counterexamples, corrected statements, and tests that survived\par}
+\vspace{5pt}
+\href{https://github.com/anthony0727/falsifiers/blob/main/CONTENTS.md}{Manuscript map}
+\quad/\quad \href{https://github.com/anthony0727/falsifiers/tree/main/verification}{Verification code}
+\quad/\quad \href{https://github.com/anthony0727/falsifiers/tree/main/lean}{Lean certificates}
+\quad/\quad \href{https://github.com/anthony0727/falsifiers/blob/main/history.md}{History}
+
+\entry{001 / Spectral graph theory}{Counterexample and sharp bound}{A-sharp-bound-on-smoothing-after-one-edge-addition-December-22-2026}{A sharp bound on smoothing after one edge addition}
+Add a diagonal to a square. Can a single linear relational layer on
+this graph attain smoothing rate $4/5$? FoSR Theorem~3 includes this
+rate. The actual ceiling is $3/4$. The requirement of finite energy
+amplification forces the two edge-weight matrices to agree, at every
+feature width. For a single added edge the sharp ceiling is
+$2\lambda_2/(\lambda_2+\lambda_{\max})$, with eigenvalues of the output
+normalized Laplacian.
+
+\entry{002 / Graph curvature}{Printed inequality and exact census}{Curvature-and-conductance-on-small-graphs-December-22-2026}{Curvature and conductance on small graphs}
+Adding one edge to a six-vertex graph changes its minimum Balanced
+Forman curvature from $-1/8$ to $1/2$. Its conductance nevertheless
+falls from $1/2$ to $2/5$. The example also exposes a reversed inequality
+in Proposition~5 of Topping et al. The curvature lower bound survives.
+An exhaustive audit covers 994 connected graphs of orders three through
+seven. A Lean certificate checks the two cut minima for the six-vertex
+example only.
+
+\entry{003 / Algebraic graph theory}{Counterexample to a proposed inference}{Same-local-scores-different-expansion-December-22-2026}{Same local scores, different expansion}
+Two regular graphs give the same unlabeled local curvature records and
+the same first-step rewiring gains. Their normalized spectral gaps
+differ by a factor of about 1,448 at 17,956 vertices. In the full family,
+one conductance tends to zero and the other to one half. This does not
+contradict the published bound on two-layer sensitivity.
+
+\vfill
+\hrule
+\vspace{6pt}
+{\small Three families, three research notes. Titles link to the manuscripts.
+These AI-assisted notes have not been peer reviewed. A finite check is not a
+proof of a universal claim.\par}
+\end{document}

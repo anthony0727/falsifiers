@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,urlcolor=link,linkcolor=link,citecolor=link]{hyperref}
+\definecolor{link}{HTML}{164F78}
+\hypersetup{pdftitle={Same local scores, different expansion},pdfauthor={Anthony W. Jung}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Falsifiers}\quad/\quad 003}
+\fancyhead[R]{\small Algebraic graph theory}
+\fancyfoot[L]{\footnotesize\href{https://github.com/anthony0727/falsifiers/tree/main/preprints/Same-local-scores-different-expansion-December-22-2026}{Manuscript, checks and revisions}}
+\fancyfoot[R]{\footnotesize 22 December 2026\qquad\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Same local scores, different expansion\par}
+\vspace{5pt}
+Anthony W. Jung\quad\textperiodcentered\quad December 22, 2026\\
+{\small AI-assisted research note\quad\textperiodcentered\quad Version 1}
+\end{center}
+
+\textbf{Abstract.}
+Can local curvature scores and all available first-step improvements
+distinguish a nearly disconnected graph from one with strong expansion?
+We exhibit two connected regular graphs of equal order and degree with
+identical unlabeled local data. In one family conductance tends to zero,
+in the other to one half. Almost every edge in both graphs has Balanced
+Forman curvature approaching $-2$. This is a test of a local-to-global
+inference, not a counterexample to a theorem on two-layer sensitivity.
+
+\heading{1. The observation model}
+For each edge $uv$, record the induced graph on the union of its closed
+one-hop neighborhoods, with $uv$ distinguished. Discard vertex names
+and retain the multiset of these records. In particular one can still
+compute the edge's Balanced Forman curvature and every legal target gain
+for the first step of \href{https://arxiv.org/pdf/2111.14522#page=6}{stochastic discrete Ricci flow (SDRF)}.
+One cannot reconstruct how the records overlap from vertex identifiers.
+
+\textbf{Proposition.} For each prime $p\ge5$ there are two connected
+$(p+2)$-regular graphs of order $4p^2$ with identical records, whose
+conductances $h_-,h_+$ satisfy, with $r$ the largest power of two at
+most $\sqrt p$,
+\[
+ h_-\le\frac{1}{p(p+2)},\qquad
+ h_+\ge\frac{p-\lceil p/r\rceil\sqrt r}{2(p+2)}.
+\]
+Thus no estimator from these records can approximate conductance to a
+fixed multiplicative factor on all connected regular graphs.
+
+\begin{center}
+\includegraphics[width=.92\linewidth]{lifts.png}
+\end{center}
+The toy case $p=5$. The upper two rows form one sheet and the lower two
+the other. This drawing contracts cycles; all graph measurements use the
+uncontracted graphs.
+
+\newpage
+\heading{2. Two sheets of points and lines}
+Work modulo $p$. Start with points $(x,y)$ and nonvertical lines $(m,b)$,
+joined if $y=mx+b$. This is the incidence graph of a
+\href{https://arxiv.org/pdf/1706.06583#page=3}{biaffine plane}. At each fixed
+$x$ join consecutive $y$ coordinates in a cycle. Similarly join
+consecutive $b$ coordinates for each fixed $m$.
+
+Take two copies, or sheets, keeping cycle edges within sheets.
+Choose a sign $S_{xm}\in\{1,-1\}$ for each pair of groups. Each incidence
+lifts to two edges: join within sheets for a positive sign and across
+sheets for a negative sign. This is the
+\href{https://arxiv.org/abs/math/0312022}{signed two-lift construction}.
+Write $d=p+2$ for the common degree.
+
+\textbf{Sparse cut.} Only $S_{00}$ is negative. Each sheet is connected:
+contracting each cycle gives a complete bipartite graph minus one edge.
+Exactly $2p$ edges cross between sheets, each of volume $2p^2d$.
+Thus $h_-\le 1/(pd)$.
+
+\textbf{Well-connected lift.} Start from $H_1=[1]$ and recursively take
+\[
+ H_{2s}=\begin{pmatrix}H_s&H_s\\ H_s&-H_s\end{pmatrix}.
+\]
+Let $S_{xm}=H_r[x\bmod r,m\bmod r]$, using representatives $0,\ldots,p-1$.
+We will use only $H_rH_r^\top=rI$.
+
+\heading{3. Equal edge neighborhoods}
+There are no triangles. Two distinct points with the same first
+coordinate cannot lie on one of our lines; points with different first
+coordinates determine just one. The dual statements hold for lines.
+There is no all-incidence square, nor a square within a cycle. A square
+must alternate cycle and incidence edges: shift both $y$ and $b$ by
+one in the same direction. Both incidence edges use the same sign, so
+every such square lifts. The projection is locally bijective and cannot
+introduce triangles or squares: their projections would be closed walks
+without immediate backtracking.
+
+Each incidence edge has two squares, disjoint off the edge. Each cycle
+edge has $p$, also disjoint off the edge. In a triangle-free graph the
+two exclusive neighbor sets are independent. The only possible edges
+between them are the square completions, here a matching of size two
+or $p$. This specifies the entire rooted neighborhood in both cases.
+A legal addition stays in that neighborhood, so the new score of the
+target also depends only on this record.
+
+Substitution into \href{https://arxiv.org/pdf/2111.14522#page=4}{Topping et al., Eq.~3}
+gives $B_{\rm incidence}=-2+8/d$ and $B_{\rm cycle}=-2+(4+2p)/d=0$.
+The incidence edges constitute a fraction $p/(p+2)$ of all edges.
+
+\newpage
+\heading{4. An exact spectral calculation}
+Symmetric and antisymmetric functions under exchange of the sheets give
+two adjacency blocks. These use respectively unsigned and signed
+incidences, with the same cycle edges. Further split each into functions
+constant within every group and functions summing to zero in every
+group. Each incidence block is a signed permutation, so these subspaces
+are invariant.
+
+On group constants, the cycles contribute $2I$. The off-diagonal blocks
+are the all-ones matrix and its transpose in the symmetric sector, and
+$S,S^\top$ in the antisymmetric sector. Hence the leading eigenvalue is
+$d$ and the next largest on these constants is $2+\norm{S}_2$.
+
+Let $B$ be the unsigned incidence matrix on the base graph, from lines
+to points. The diagonal blocks of $BB^\top$ are $pI$ and off-diagonal
+blocks are all ones. On the group-sum-zero subspace the singular values
+are therefore $\sqrt p$. For signed incidence partition the output
+groups by the row pattern of $S$. There are at most $r$ patterns in
+either construction. On one part the operator is $B$ preceded by
+groupwise sign flips and followed by projection. Summing squared norms
+over disjoint parts bounds the signed norm by $\sqrt{rp}$. Cycles
+contribute at most two more.
+
+But $\norm{S}_F=p$ and $\operatorname{rank}S\le r$. Thus
+$\norm{S}_2\ge p/\sqrt r\ge\sqrt{rp}$, since $r^2\le p$.
+The second-largest adjacency eigenvalue is attained on group constants.
+In both lifts the normalized Laplacian gap is exactly
+\[
+ a=\frac{p-\norm{S}_2}{p+2}.
+\]
+For the well-connected lift, each row and column of $H_r$ is replicated
+at most $\lceil p/r\rceil$ times. The replication operator has norm at
+most $\sqrt{\lceil p/r\rceil}$. Consequently
+$\norm{S}_2\le\lceil p/r\rceil\sqrt r=o(p)$. This bound is less than $p$
+for $p\ge5$, so the lift is connected. Now $h_+\ge a/2$ gives the
+claimed lower bound. A random balanced cut of a regular graph of even
+order $n$ has expected conductance $n/(2(n-1))$, so $h_+\to1/2$.
+
+\heading{5. A numerical check and a distinction}
+At $p=67$ both graphs have 17,956 vertices and 619,482 edges.
+The measured gaps are $0.0004202564$ and $0.6083938507$.
+Each of the 601,526 incidence edges has 4,758 legal additions, the
+best gaining $101/2415$. The \href{https://github.com/anthony0727/falsifiers/tree/main/verification/graph-rewiring}{reproduction code}
+checks every edge's square pattern, all trials for a representative of
+each type, and the two gaps by independent matrix calculations.
+
+\href{https://arxiv.org/pdf/2210.02997#page=6}{Expander Graph Propagation, Section 4}
+already discusses negative curvature on expanders. Here the entire
+local records coincide. For $p\ge67$ the incidence edges meet the numerical
+hypotheses of \href{https://arxiv.org/pdf/2111.14522#page=5}{Topping et al., Theorem 4},
+with $\delta=8/d$ and $\gamma_{\max}=1$. Small average two-hop influence
+and a large global gap are compatible.
+\end{document}

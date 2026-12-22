@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,urlcolor=link,linkcolor=link,citecolor=link]{hyperref}
+\definecolor{link}{HTML}{164F78}
+\hypersetup{pdftitle={Curvature and conductance on small graphs},pdfauthor={Anthony W. Jung}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Falsifiers}\quad/\quad 002}
+\fancyhead[R]{\small Graph curvature}
+\fancyfoot[L]{\footnotesize\href{https://github.com/anthony0727/falsifiers/tree/main/preprints/Curvature-and-conductance-on-small-graphs-December-22-2026}{Manuscript, checks and revisions}}
+\fancyfoot[R]{\footnotesize 22 December 2026\qquad\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Curvature and conductance on small graphs\par}
+\vspace{5pt}
+Anthony W. Jung\quad\textperiodcentered\quad December 22, 2026\\
+{\small AI-assisted research note\quad\textperiodcentered\quad Version 1}
+\end{center}
+
+\textbf{Abstract.}
+One edge added to a six-vertex graph makes every Balanced Forman
+curvature positive, yet both conductance and the normalized spectral gap
+fall. The example separates three claims: an informal monotonicity
+statement, an apparently reversed printed inequality, and a stronger
+hypothesis that we test rather than attribute to either paper.
+We give exact cut certificates and a census of connected simple graphs
+through seven vertices.
+
+\heading{1. A cut that gets worse}
+Use the normalized Laplacian $L=I-D^{-1/2}AD^{-1/2}$ and write
+$a=\lambda_2(L)$, with the zero eigenvalue indexed first. For any
+nonempty proper vertex subset $S$ write $\partial S$ for the crossing
+edges and $\operatorname{vol}S$ for the sum of the degrees in $S$.
+The conductance is
+\[
+ h(G)=\min_S\frac{|\partial S|}{\min\{\operatorname{vol} S,\operatorname{vol} S^c\}}.
+\]
+Consider graph 166 of the \href{https://networkx.org/documentation/stable/reference/generated/networkx.generators.atlas.graph_atlas_g.html}{NetworkX Graph Atlas}.
+Abbreviating $\{i,j\}$ to $ij$, its edge set is
+\[
+ E=\{01,03,04,05,12,15,23,34,35\}.
+\]
+Add $25$. The cut $\{0,3,4\}$ versus $\{1,2,5\}$ still has four
+crossing edges, but the smaller volume rises from eight to ten. Among
+the 31 nontrivial cuts up to complement this cut minimizes the ratio
+both times. The \href{https://github.com/anthony0727/falsifiers/blob/main/lean/Conductance.lean}{Lean certificate}
+checks all 31 by integer arithmetic, with vertex 5 fixed outside the
+representative side.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Quantity & Before & After $+25$\\
+\midrule
+Minimum Balanced Forman curvature $k$ & $-1/8$ & $1/2$\\
+Conductance $h$ & $1/2$ & $2/5$\\
+Normalized spectral gap $a$ & $0.705290\ldots$ & $2/3$\\
+Largest eigenvalue $b$ of $L$ & $1.748377\ldots$ & $19/12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus edge addition can lower $h$, contrary to a sentence before
+Definition 1 in \href{https://arxiv.org/pdf/2210.11790#page=5}{FoSR, Section 3.2}.
+This uses the volume normalization in that paper's
+\href{https://arxiv.org/pdf/2210.11790#page=13}{Appendix A}.
+Adding an edge does not decrease the number of edges crossing a fixed
+cut, but it can increase the denominator. No assertion about the
+performance of the FoSR algorithm follows.
+
+\newpage
+\heading{2. Curvature and the direction of the inequality}
+For a non-leaf edge with endpoint degrees $d\le D$, let $T$ count
+common neighbors. Between the two exclusive neighbor sets form the
+bipartite graph of cross edges. Write $s$ for its number of nonisolated
+vertices and $\gamma$ for its maximum degree. The score of
+\href{https://arxiv.org/pdf/2111.14522#page=4}{Topping et al., Eq.~3} is
+\[
+ B=\frac2d+\frac2D-2+\Big(\frac1d+\frac2D\Big)T
+       +\frac{s}{D\max(1,\gamma)}.
+\]
+Leaf edges score zero. For edge $23$ of graph 166, the degrees are
+$2,4$, $T=0$, $s=3$ and $\gamma=2$. Its score $-1/8$ is the unique
+minimum. Both $02$ and $25$ maximize the gain on this target.
+
+After $+25$ the scores are $1/2$ on $01,04,05,23,34,35$,
+$5/6$ on $15,25$ and $1$ on $03,12$. The Laplacian spectrum, computed
+from the characteristic polynomial of $I-D^{-1}A$, is
+$0,2/3,1,5/4,3/2,19/12$.
+
+\textbf{Printed statement.}
+\href{https://arxiv.org/pdf/2111.14522#page=5}{Proposition 5 of Topping et al.}
+states, in our indexing, $a/2\ge h\ge k/2$ for $k>0$. But here
+$a/2=1/3<2/5=h$. This appears to be a sign reversal: the paper's
+own Eq.~6 gives the opposite direction. The useful lower bound
+$h\ge a/2\ge k/2$ survives. In fact on the triangle already,
+$k=a=3/2$ and $h=1$.
+
+\heading{3. A tie-independent test}
+\textbf{Our hypothesis.} If an addition maximizing the gain at a weakest
+edge changes the curvature minimum from negative to positive, either
+conductance or the normalized gap must not decrease.
+
+Graph 991 disproves this even if the tie break is chosen favorably.
+It consists of a clique on $3,4,5,6$ plus $01,02,15,16,23,24$.
+The only weakest edges are $01,02$, both scoring $-1/3$.
+For either target, $12$ is the unique best addition. It raises the
+target to $1/2$; each of the other four options raises it only to $1/3$.
+The minimum rises to $1/8$, while $h$ falls from $5/11$ to $2/5$ and
+$a$ from $0.609612\ldots$ to $0.566987\ldots$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Outcome on 989 inputs & Any best & All best & Seed 0\\
+\midrule
+Conductance falls & 230 & 103 & 141\\
+FoSR endpoint obstructed ($a+b>2$) & 953 & 918 & 944\\
+Negative to positive, both $h,a$ fall & 12 & 3 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three tie-independent reversals are 991, 1182 and 1216. The
+middle line applies the \href{https://github.com/anthony0727/falsifiers/blob/main/CONTENTS.md#family-001}{rate criterion of note 001}
+to the outputs. It does not simulate FoSR.
+
+\newpage
+\heading{4. Reproducible checks}
+Of the 994 connected simple graph classes of orders three through seven,
+989 are noncomplete. We enumerate each input once, each tied minimum
+target, and each missing edge across the target endpoints' closed
+neighborhoods, without deletion. There are 11,725 target--addition
+pairs and 5,012 maximizers, retaining ties. The seed column instead
+uses one softmax draw per input with inverse temperature 100.
+
+Conductance falls on 1,305 of 9,182 unrestricted single additions.
+Of 240 classes with $k>0$, 235 violate the printed $a/2\ge h$; the
+rest give equality. There are no violations of $k\le a\le 2h$ or
+$k\,\mathrm{diam}(G)\le2$ in the positive cases. Balanced Forman
+curvature never exceeds Lin--Lu--Yau curvature on the 10,663 tested
+edges. These are finite checks, not proofs of the universal inequalities.
+
+We enumerate cuts, use rational curvature values and isolate real
+roots of exact characteristic polynomials. Sorting the roots jointly
+with those of the reflected polynomial $p(2-x)$ compares $a$ with
+$2-b$ even at equality. The \href{https://github.com/anthony0727/falsifiers/tree/main/verification/graph-rewiring}{verification package}
+describes the independent transport and dual checks and supplies the
+full table. The plots use the input labels.
+
+\begin{center}
+\includegraphics[height=.535\textheight]{edits.png}
+\end{center}
+\end{document}

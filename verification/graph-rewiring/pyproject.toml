@@ -1,0 +1,14 @@
+[project]
+name = "falsifiers-graph-checks"
+version = "1.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "networkx==3.6.1",
+    "numpy==2.2.6",
+    "scipy==1.18.1",
+    "sympy==1.14.0",
+    "matplotlib==3.11.0",
+]
+
+[tool.uv]
+package = false
